@@ -1,0 +1,6 @@
+baseURL = "https://kalkidantesfaye34-svg.github.io/csc640-documentation/"
+locale = "en-US"
+title = "Building Quality Software"
+
+[params]
+  description = "A practical guide to building quality software, grounded in CSC640 project evidence."

@@ -11,14 +11,19 @@
 - [Stage 2 plan](HW4_plan_stage2.md)
 - [Stage 1 evaluation](../evaluation/stage1_evaluation.md)
 - [Master plan](master-plan.md)
+- [Hugo report draft](../report/content/_index.md)
 
 ## HW3 Evidence
 
 The HW3 assignment required one Todo application implemented in JavaScript, TypeScript, and React + TypeScript.
 
-Evidence to collect and link:
+Available JavaScript evidence:
 
-- JavaScript Todo source and running screenshot.
+- [JavaScript Todo app source and runnable copy](../report/static/evidence/hw3/javascript-todo/)
+- [JavaScript Todo screenshot](../report/static/evidence/hw3/javascript-todo/screenshot.png)
+
+Evidence still to collect and link:
+
 - TypeScript Todo source and build configuration.
 - React + TypeScript source and package configuration.
 - Side-by-side behavior or test results across all three implementations.
@@ -38,54 +43,57 @@ The Stage 1 project implemented the approved Student Course Management REST API 
 
 Available evidence:
 
-- [Project overview and setup](../README.md)
-- [Stage 1 API tutorial](../presentation/stage1-api-tutorial.md)
+- [Project README and setup](https://github.com/kalkidantesfaye34-svg/csc640-project/blob/Stage2-milestone2/README.md)
+- [Stage 1 API tutorial](https://github.com/kalkidantesfaye34-svg/csc640-project/blob/Stage2-milestone2/presentation/stage1-api-tutorial.md)
 - [Stage 1 evaluation](../evaluation/stage1_evaluation.md)
-- [Stage 1 plan](HW4_plan_stage1.md)
+- [Stage 1 plan](https://github.com/kalkidantesfaye34-svg/csc640-project/blob/Stage2-milestone2/plan/hw4_plan_stage1.md)
+- [Acceptance test source](https://github.com/kalkidantesfaye34-svg/csc640-project/blob/Stage2-milestone2/tests/acceptance.php)
+- [Stage 1 acceptance results](https://github.com/kalkidantesfaye34-svg/csc640-project/blob/Stage2-milestone2/tests/stage1-test-results.md)
 
 Verified project evidence:
 
 - All 12 approved API operations were implemented.
 - Bearer-token authentication protected course and assignment endpoints.
-- 35/35 acceptance checks passed.
+- 68/68 acceptance checks passed in the latest recorded Stage 1 run.
 - The acceptance checks covered successful operations, missing tokens, invalid tokens, expired tokens, and nonexistent resources.
 - The browser test page exposes all 12 API operations.
 - Docker Compose runs PHP, MySQL, and NGINX.
 - The tutorial documents endpoint paths, inputs, outputs, authentication, and examples.
 
-Evidence to collect or verify in the project repository:
+Additional evidence to collect or verify:
 
-- Acceptance test source.
-- Saved pass/fail test results.
 - MySQL schema and setup files.
 - Browser-test screenshots or recordings.
 - Request and response examples.
-- GitHub commit history.
+- GitHub revision history.
 
 ## HW4 Stage 2 Evidence
 
-The Stage 2 plan describes the planned migration and automation work:
+The Stage 2 implementation and plan cover the migration and automation work:
 
 - Reimplement the API with Laravel routes, controllers, Eloquent models, and migrations.
-- Implement Sanctum or equivalent Bearer authentication.
-- Run the same Stage 1 acceptance assertions against Laravel.
-- Add `run.sh` to start Laravel and run acceptance tests.
-- Add Docker/Compose and `setup.sh` to automate container setup and testing.
+- Implement equivalent Bearer authentication with custom middleware.
+- Run the same Stage 1 acceptance assertions against Laravel; the latest recorded run passed 68/68 checks.
+- Use `run.sh` to start Laravel and run acceptance tests.
+- Docker/Compose supports the Laravel services; the planned `setup.sh` is not present in the repository yet.
 - Adapt the API tutorial into Hugo documentation.
 - Compare automation benefits, costs, and remaining manual work.
-- Add GitHub Actions to build and publish the documentation.
+- Add GitHub Actions to build and publish the documentation; this workflow remains to be completed.
 
-Evidence to collect or verify:
+Available Stage 2 evidence:
 
-- Laravel route, controller, model, migration, and authentication source.
-- PHP-versus-Laravel side-by-side acceptance-test results.
-- `run.sh` output.
-- Docker/Compose output.
-- `setup.sh` output.
-- Hugo documentation source and public GitHub Pages link.
-- Automation benefit/cost comparison.
-- GitHub Actions workflow and build history.
-- Remaining manual setup or deployment work.
+- [Stage 2 plan](https://github.com/kalkidantesfaye34-svg/csc640-project/blob/Stage2-milestone2/plan/hw4_plan_stage2.md)
+- [Stage 2 acceptance results and comparison](https://github.com/kalkidantesfaye34-svg/csc640-project/blob/Stage2-milestone2/tests/stage2-laravel-test-results.md)
+- [Laravel routes](https://github.com/kalkidantesfaye34-svg/csc640-project/blob/Stage2-milestone2/code/laravel/routes/api.php)
+- [Bearer-token middleware](https://github.com/kalkidantesfaye34-svg/csc640-project/blob/Stage2-milestone2/code/laravel/app/Http/Middleware/BearerTokenMiddleware.php)
+- [Laravel `run.sh`](https://github.com/kalkidantesfaye34-svg/csc640-project/blob/Stage2-milestone2/code/laravel/run.sh)
+- [Hugo report source](../report/content/_index.md)
+
+Still to complete or verify:
+
+- Public GitHub Pages deployment and its build workflow.
+- Planned `setup.sh`, if still required.
+- Automation benefit/cost comparison and remaining manual work.
 
 ## HW5 Rubric Mapping
 
@@ -112,5 +120,6 @@ Evidence to collect or verify:
 - [x] Reviewed the HW5 deliverables and rubric topics.
 - [x] Identified project evidence already in the documentation repository.
 - [x] Identified missing evidence that must be linked publicly.
-- [ ] Replace evidence gaps with repository links and test results.
+- [x] Add public links for available HW3 JavaScript and HW4 project evidence.
+- [ ] Add HW3 TypeScript and React + TypeScript links and comparison results.
 - [ ] Preserve a dated revision history throughout December.

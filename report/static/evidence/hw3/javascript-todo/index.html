@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo App - JavaScript</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="todo-app">
+        <h1>Todo App</h1>
+
+        <form id="todoForm" class="todo-form">
+            <label for="todoInput">New todo</label>
+            <div class="todo-form__controls">
+                <input
+                    type="text"
+                    id="todoInput"
+                    name="todo"
+                    placeholder="Enter a new task"
+                    autocomplete="off"
+                >
+                <button type="submit" id="addButton">Add</button>
+            </div>
+        </form>
+
+        <div class="todo-toolbar">
+            <span id="todoCount" aria-live="polite">0 todos</span>
+            <button type="button" id="clearCompletedButton">Clear Completed</button>
+        </div>
+
+        <ul id="todoList" class="todo-list" aria-label="Todo list"></ul>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

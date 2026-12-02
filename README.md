@@ -9,6 +9,16 @@
 
 **Submitted version:** Completed Stage 1 of the CSC640 Student Course Management REST API project.
 
+## HW5 Quality Software Report
+
+The Hugo report is in [`report/`](report/content/_index.md). To build the static site locally, install Hugo and run:
+
+```bash
+hugo --source report --destination /tmp/csc640-quality-report
+```
+
+The generated site will be in `/tmp/csc640-quality-report`.
+
 ## Project Overview
 
 The Student Course Management REST API allows students to register, log in, manage courses, manage assignments, and track assignment grades.
