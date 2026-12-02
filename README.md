@@ -11,7 +11,7 @@
 
 ## HW5 Quality Software Report
 
-The Hugo report is in [`report/`](report/content/_index.md). GitHub Actions builds and deploys it to GitHub Pages when report files change on `main`. The repository's Pages source must be set to **GitHub Actions** in **Settings → Pages**.
+The HW5 Quality Software Hugo report source is in [`report/`](report/content/_index.md). GitHub Actions builds and deploys it when report files change on `main`. To serve the Hugo site, set the repository Pages source to **GitHub Actions** in **Settings → Pages**, then run the workflow once from the Actions tab. Until that one-time setting is changed, GitHub Pages continues to publish the repository's Jekyll site.
 
 To build the static site locally, install Hugo and run:
 

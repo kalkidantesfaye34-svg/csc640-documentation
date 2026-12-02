@@ -12,6 +12,7 @@
 - [Stage 1 evaluation](../evaluation/stage1_evaluation.md)
 - [Master plan](master-plan.md)
 - [Hugo report draft](../report/content/_index.md)
+- [Intended GitHub Pages URL](https://kalkidantesfaye34-svg.github.io/csc640-documentation/) (currently still serves the repository's Jekyll site)
 
 ## HW3 Evidence
 
@@ -91,7 +92,7 @@ Available Stage 2 evidence:
 
 Still to complete or verify:
 
-- Public GitHub Pages deployment and its build workflow.
+- Hugo build and deploy workflow is in place and passes, but the Pages source is still configured for branch/Jekyll deployment. Set it to GitHub Actions and rerun the [Hugo deployment workflow](https://github.com/kalkidantesfaye34-svg/csc640-documentation/actions/workflows/deploy-hugo.yml).
 - Planned `setup.sh`, if still required.
 - Automation benefit/cost comparison and remaining manual work.
 
