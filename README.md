@@ -11,7 +11,9 @@
 
 ## HW5 Quality Software Report
 
-The Hugo report is in [`report/`](report/content/_index.md). To build the static site locally, install Hugo and run:
+The Hugo report is in [`report/`](report/content/_index.md). GitHub Actions builds and deploys it to GitHub Pages when report files change on `main`. The repository's Pages source must be set to **GitHub Actions** in **Settings → Pages**.
+
+To build the static site locally, install Hugo and run:
 
 ```bash
 hugo --source report --destination /tmp/csc640-quality-report

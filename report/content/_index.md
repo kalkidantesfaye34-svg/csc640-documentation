@@ -60,7 +60,7 @@ The Laravel `run.sh` coordinates environment checks, Docker Compose startup, dat
 - [Laravel run script](https://github.com/kalkidantesfaye34-svg/csc640-project/blob/Stage2-milestone2/code/laravel/run.sh)
 - [Shared acceptance test source](https://github.com/kalkidantesfaye34-svg/csc640-project/blob/Stage2-milestone2/tests/acceptance.php)
 
-Publishing the report automatically with GitHub Actions is a planned Stage 2 deliverable; this draft does not claim that deployment workflow is complete.
+The repository includes a GitHub Actions workflow to build and deploy this Hugo report. Deployment requires the repository's Pages source to be set to **GitHub Actions** in **Settings → Pages**.
 
 ## Evidence {#evidence}
 
