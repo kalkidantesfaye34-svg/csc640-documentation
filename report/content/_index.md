@@ -33,6 +33,10 @@ A teammate should be able to set up and verify the project using documented step
 
 The project uses milestones to make work verifiable. The master plan records completed Stage 1 work and planned Stage 2 work. Acceptance checks are reused across the PHP and Laravel implementations, so the comparison checks whether both versions preserve the documented API behavior.
 
+**Benefit:** Reusing one suite separates implementation choice from behavior. The team can detect a PHP/Laravel regression and compare both implementations against the same 68 assertions rather than relying on subjective feature descriptions.
+
+**Cost:** Milestones and acceptance documents require ongoing ownership and maintenance. Updating a requirement means coordinating the criteria, test, and implementation, and the suite verifies selected assertions rather than every possible input or production condition.
+
 - [Master project plan](https://github.com/kalkidantesfaye34-svg/csc640-project/blob/Stage2-milestone2/plan/master-plan.md)
 - [Stage 1 plan](https://github.com/kalkidantesfaye34-svg/csc640-project/blob/Stage2-milestone2/plan/hw4_plan_stage1.md)
 - [Stage 2 plan](https://github.com/kalkidantesfaye34-svg/csc640-project/blob/Stage2-milestone2/plan/hw4_plan_stage2.md)
@@ -49,14 +53,30 @@ In the Laravel implementation, routes connect requests to controllers; models re
 - [Bearer-token middleware](https://github.com/kalkidantesfaye34-svg/csc640-project/blob/Stage2-milestone2/code/laravel/app/Http/Middleware/BearerTokenMiddleware.php)
 - [Course model](https://github.com/kalkidantesfaye34-svg/csc640-project/blob/Stage2-milestone2/code/laravel/app/Models/Course.php)
 
+**Benefit:** Routes, controllers, models, middleware, and migrations establish explicit boundaries. Laravel bearer tokens are opaque 64-character values stored only as SHA-256 hashes, expire after 24 hours, and are revoked on logout. Ownership checks prevent one student from reading or changing another student's courses and assignments.
+
+**Cost:** Laravel and Composer add framework conventions and dependency-management work. Docker also introduces images, services, volumes, ports, and environment-configuration concerns. More structure can add indirection, and debugging requires understanding framework behavior.
+
+**Problem encountered:** setup depends on real credentials in `code/.env`. `run.sh` rejects placeholder database passwords and stops before services start. Existing Docker volumes can also retain an older database user or password when `.env` changes; the project README documents how to reconcile that state.
+
 ## Automation {#automation}
 
 Automated acceptance checks reduce repetitive manual verification and make it practical to compare implementations using the same behaviors. The recorded Stage 1 and Stage 2 results each show 68 passing checks and no failures.
 
 The Laravel `run.sh` coordinates environment checks, Docker Compose startup, database readiness, migrations, an API health check, and the acceptance suite. This shortens repeat setup, while making Docker, valid local environment configuration, and script maintenance part of the workflow.
 
+The saved setup run on December 5, 2026 at 03:02 UTC reports 68 passed and 0 failed. `setup.sh` wraps `run.sh`, captures the acceptance summary, and saves it to `tests/setup-results.md`.
+
+**Benefit:** One entry point reduces manual setup and fails early instead of continuing with a partially initialized system. Bash strict error handling, Docker health checks, database/API polling, migrations, and the named acceptance summary make repeat verification measurable.
+
+**Cost:** Automation does not remove prerequisites. Docker Desktop, available ports, valid credentials, and script maintenance remain necessary. Polling and container startup add complexity to repeated runs.
+
+**Problem encountered:** automation exposed configuration problems rather than hiding them. A missing `.env` or placeholder passwords stop setup; database or NGINX readiness failure displays logs. This is safer than testing against an invalid system, but the developer must configure credentials and rerun setup.
+
 - [Stage 1 acceptance results](https://github.com/kalkidantesfaye34-svg/csc640-project/blob/Stage2-milestone2/tests/stage1-test-results.md)
 - [Stage 2 Laravel acceptance results](https://github.com/kalkidantesfaye34-svg/csc640-project/blob/Stage2-milestone2/tests/stage2-laravel-test-results.md)
+- [Setup acceptance results](https://github.com/kalkidantesfaye34-svg/csc640-project/blob/Stage2-milestone2/tests/setup-results.md)
+- [Setup script](https://github.com/kalkidantesfaye34-svg/csc640-project/blob/Stage2-milestone2/setup.sh)
 - [Laravel run script](https://github.com/kalkidantesfaye34-svg/csc640-project/blob/Stage2-milestone2/code/laravel/run.sh)
 - [Shared acceptance test source](https://github.com/kalkidantesfaye34-svg/csc640-project/blob/Stage2-milestone2/tests/acceptance.php)
 
