@@ -65,7 +65,7 @@ Automated acceptance checks reduce repetitive manual verification and make it pr
 
 The Laravel `run.sh` coordinates environment checks, Docker Compose startup, database readiness, migrations, an API health check, and the acceptance suite. This shortens repeat setup, while making Docker, valid local environment configuration, and script maintenance part of the workflow.
 
-The saved setup run on December 5, 2026 at 03:02 UTC reports 68 passed and 0 failed. `setup.sh` wraps `run.sh`, captures the acceptance summary, and saves it to `tests/setup-results.md`.
+The saved setup run reports 68 passed and 0 failed. Its timestamp is December 5, 2026 at 03:02 UTC, which is December 4 at 10:02 p.m. in the project's Eastern time zone. `setup.sh` wraps `run.sh`, captures the acceptance summary, and saves it to `tests/setup-results.md`.
 
 **Benefit:** One entry point reduces manual setup and fails early instead of continuing with a partially initialized system. Bash strict error handling, Docker health checks, database/API polling, migrations, and the named acceptance summary make repeat verification measurable.
 
@@ -81,6 +81,17 @@ The saved setup run on December 5, 2026 at 03:02 UTC reports 68 passed and 0 fai
 - [Shared acceptance test source](https://github.com/kalkidantesfaye34-svg/csc640-project/blob/Stage2-milestone2/tests/acceptance.php)
 
 The repository includes a GitHub Actions workflow to build and deploy this Hugo report. Deployment requires the repository's Pages source to be set to **GitHub Actions** in **Settings → Pages**.
+
+## HW4 Stage 1 vs Stage 2 comparison {#hw4-stage-1-vs-stage-2-comparison}
+
+The two implementations can be compared using the same 68 acceptance checks. The saved Stage 1 PHP run on November 30 reports **68 passed, 0 failed**. The saved Laravel setup run completed at **03:02 UTC on December 5** (**10:02 p.m. Eastern on December 4**) and also reports **68 passed, 0 failed**. The suite exercises registration, authentication, token expiry and revocation, course and assignment CRUD, validation, and ownership checks.
+
+| Implementation | Recorded run | Result | What the result supports |
+|---|---|---:|---|
+| Stage 1 PHP API | November 30, 2026 | 68 passed, 0 failed | The baseline passed the documented acceptance checks. |
+| Stage 2 Laravel API | December 4, 2026 Eastern (December 5 UTC) | 68 passed, 0 failed | The Laravel implementation passed the same checks in the saved setup run. |
+
+Equal pass counts support continuity of the tested API behavior through the reimplementation. They do **not** show that Laravel is more correct, faster, more secure, or more reliable overall. The saved Stage 1 result is from an earlier date, so this is not a same-day controlled benchmark. The suite covers only its assertions; performance testing, broader security review, and production-scale testing are separate work.
 
 ## Evidence {#evidence}
 
@@ -99,12 +110,16 @@ HW3 compares the same Todo behavior in JavaScript, TypeScript, and React + TypeS
 ### HW4: Student Course Management API
 
 - [Project README and setup instructions](https://github.com/kalkidantesfaye34-svg/csc640-project/blob/Stage2-milestone2/README.md)
-- [Stage 1 API tutorial](https://github.com/kalkidantesfaye34-svg/csc640-project/blob/Stage2-milestone2/presentation/stage1-api-tutorial.md)
+- [Stage 1 API tutorial](https://github.com/kalkidantesfaye34-svg/csc640-project/blob/Stage2-milestone2/presentation/stage1-api-tutorial.md) (request examples, setup, and endpoint behavior)
+- [Shared acceptance criteria](https://github.com/kalkidantesfaye34-svg/csc640-project/blob/Stage2-milestone2/acceptance.md)
+- [Acceptance test source](https://github.com/kalkidantesfaye34-svg/csc640-project/blob/Stage2-milestone2/tests/acceptance.php)
 - [Stage 1 acceptance results](https://github.com/kalkidantesfaye34-svg/csc640-project/blob/Stage2-milestone2/tests/stage1-test-results.md)
 - [Stage 2 Laravel acceptance results and comparison](https://github.com/kalkidantesfaye34-svg/csc640-project/blob/Stage2-milestone2/tests/stage2-laravel-test-results.md)
-- [Acceptance criteria](https://github.com/kalkidantesfaye34-svg/csc640-project/blob/Stage2-milestone2/acceptance.md)
+- [December 4 Eastern setup and acceptance output](https://github.com/kalkidantesfaye34-svg/csc640-project/blob/Stage2-milestone2/tests/setup-results.md)
+- [Setup automation](https://github.com/kalkidantesfaye34-svg/csc640-project/blob/Stage2-milestone2/setup.sh) and [Laravel run script](https://github.com/kalkidantesfaye34-svg/csc640-project/blob/Stage2-milestone2/code/laravel/run.sh)
+- [Docker Compose services](https://github.com/kalkidantesfaye34-svg/csc640-project/blob/Stage2-milestone2/code/docker-compose.yml)
 
-The recorded result is 68 passing checks for each implementation. The suite covers registration, authentication, token expiry and revocation, course and assignment operations, validation, and ownership checks. See the linked result files for the exact run details.
+See the [comparison above](#hw4-stage-1-vs-stage-2-comparison) for the dated results and limits on what they demonstrate. A [Marp presentation outline](https://github.com/kalkidantesfaye34-svg/csc640-documentation/blob/main/presentation/hw5-quality-software-outline.md) is available as a starting point for the team presentation.
 
 ## Tradeoffs and Limitations {#tradeoffs}
 
