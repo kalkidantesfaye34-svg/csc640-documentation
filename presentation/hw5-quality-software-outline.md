@@ -1,89 +1,92 @@
 ---
 marp: true
+title: Building Quality Software
+author: Kalkidan Alemu
 theme: default
+size: 16:9
 paginate: true
+style: |
+  section {
+    font-family: system-ui, sans-serif;
+    font-size: 31px;
+    color: #1d2935;
+    background: #f6f8fa;
+  }
+  h1, h2 { color: #163757; }
+  a { color: #165e81; }
 ---
 
 # Building Quality Software
 
-### HW3 and HW4 evidence
+Kalkidan Alemu · CSC640
 
-- Audience: future software team members
-- Main idea: quality comes from deliberate process, design, and verification choices
-
----
-
-## Quality attributes: behavior and protection
-
-- **Correctness and reliability:** users need features to match requirements.
-  - HW4's PHP and Laravel APIs each passed 68 acceptance checks.
-- **Security:** student data needs authentication and ownership protection.
-  - HW4 uses bearer tokens, expiry/revocation, hashed token storage, and ownership checks.
-- **Maintainability:** clear responsibilities make changes easier to reason about.
-  - Laravel separates routes, controllers, models, and middleware.
+A guide for future team members using the HW3 Todo app and HW4 course management API
 
 ---
 
-## Quality attributes: experience and operation
+## Correctness, security, and maintainability
 
-- **Usability:** people need understandable interfaces and feedback.
-  - HW3's JavaScript Todo page demonstrates add, complete, delete, and clear actions.
-- **Testability:** repeatable checks make regressions visible.
-  - HW4 reuses one acceptance suite across both implementations.
-- **Performance:** response time and resource use matter as workload grows.
-  - No benchmark is available; acceptance pass counts are not performance evidence.
-- **Portability and reproducibility:** teammates need a dependable setup.
-  - Docker Compose and `run.sh` automate services, migrations, readiness checks, and acceptance tests.
+- **Correctness** means the API follows its documented rules, such as saving a course update and returning the new values on the next request.
+- **Security** keeps student records private. HW4 checks bearer tokens and verifies that the signed-in student owns the requested record.
+- **Maintainability** makes a change easier to locate. Laravel separates routing, request handling, data models, and authentication middleware.
 
 ---
 
-## Process reduces uncertainty
+## Usability, testability, and operation
 
-- Stage 1 PHP is a baseline; Stage 2 Laravel preserves the API contract.
-- Written acceptance criteria describe expected requests, responses, and errors.
-- Reusing 68 checks makes behavior comparison measurable.
-- Tradeoff: criteria and tests require maintenance and only cover selected cases.
+- **Usability** comes from feedback people can see. The HW3 Todo app marks finished tasks and updates the item count after changes.
+- **Testability** lets teammates rerun a check when behavior changes. HW4 runs the same acceptance suite against both API versions.
+- **Performance** calls for measuring response time and resource use under a defined workload.
+- **Reproducibility** helps teammates run the same setup and checks with Docker Compose and `run.sh`.
+
+---
+
+## Make requirements verifiable
+
+- Use written acceptance criteria to describe expected requests, responses, and errors before changing an implementation.
+- For a course update, retrieve the course afterward to check that the new values were saved. Use a second student’s account to verify the ownership rule.
+- Keep the criteria and checks together when requirements change. Each check covers a defined case.
 
 ---
 
 ## Design separates responsibilities
 
-- Laravel routes connect requests to controllers.
-- Eloquent models express data and relationships; middleware checks bearer tokens.
-- NGINX, PHP-FPM, and MySQL run as Docker Compose services.
-- Benefit: boundaries make local changes easier to locate.
-- Cost: framework conventions, Composer dependencies, Docker configuration, and volumes add learning and troubleshooting work.
+- Routes map requests to controllers. Eloquent models describe how students, courses, and assignments relate.
+- Middleware handles bearer tokens in one place. NGINX, PHP-FPM, and MySQL each run as a Compose service.
+- These boundaries give teammates a place to start when behavior changes. Framework conventions, dependencies, and database volumes add maintenance work.
 
 ---
 
-## Automation: repeat setup and verification
+## Automate setup and verification
 
-- `setup.sh` invokes Laravel `run.sh` and saves the test summary.
 - `run.sh` checks configuration, starts Compose services, waits for MySQL, applies migrations, checks `/up`, and runs acceptance tests.
-- Benefit: fewer manual steps and earlier, explicit setup failures.
-- Costs/problems: Docker and valid credentials are prerequisites; an existing volume may retain old database credentials.
+- `setup.sh` saves the test summary after a successful run.
+- A teammate still needs Docker and valid credentials. An existing MySQL volume can retain credentials from its original setup.
 
 ---
 
-## HW4 comparison: what the tests show
+## What the HW4 comparison shows
 
-| Implementation | Saved run | Result |
-|---|---|---:|
-| Stage 1 PHP | Nov. 30, 2026 | 68 passed, 0 failed |
-| Stage 2 Laravel | Dec. 4 Eastern (Dec. 5, 03:02 UTC) | 68 passed, 0 failed |
+**68 of 68 shared acceptance checks passed in both PHP and Laravel.**
 
-- Same 68 acceptance checks cover authentication, CRUD, validation, and ownership.
-- Supports preservation of tested behavior; does not prove a quality or performance improvement.
-- Runs are on different dates, not a same-day benchmark.
+The saved runs on different dates show that the behaviors covered by the suite carried over to Laravel. Broader security, performance, and production reliability need separate evidence.
+
+[Full HW4 comparison and recorded test results](https://github.com/kalkidantesfaye34-svg/csc640-project/blob/Stage2-milestone2/comparison.md)
 
 ---
 
-## Takeaways and evidence
+## Before changing an implementation
 
-- Choose structures that make responsibilities and expectations visible.
-- Automate repeatable checks, but document prerequisites and failure modes.
-- Treat passing tests as evidence for those tests—not proof of all quality attributes.
+- Define expected behavior and failure cases before making the change.
+- Run the same checks on both versions and record the setup and results.
+- Choose which claims need additional checks, such as response time or accessibility.
+
+---
+
+## Sources and acknowledgments
+
 - [Report and attribute definitions](https://kalkidantesfaye34-svg.github.io/csc640-documentation/)
+- [HW3 JavaScript Todo demo](https://kalkidantesfaye34-svg.github.io/csc640-documentation/evidence/hw3/javascript-todo/index.html)
 - [HW4 tutorial](https://github.com/kalkidantesfaye34-svg/csc640-project/blob/Stage2-milestone2/presentation/stage1-api-tutorial.md)
 - [Acceptance criteria](https://github.com/kalkidantesfaye34-svg/csc640-project/blob/Stage2-milestone2/acceptance.md)
-- [HW4 results](https://github.com/kalkidantesfaye34-svg/csc640-project/blob/Stage2-milestone2/tests/stage2-laravel-test-results.md) · [Dec. 4 local setup output](https://github.com/kalkidantesfaye34-svg/csc640-project/blob/Stage2-milestone2/tests/setup-results.md)
+- Copilot helped organize evidence and draft explanations. OpenAI Codex helped edit the comparison and slides and check the links.

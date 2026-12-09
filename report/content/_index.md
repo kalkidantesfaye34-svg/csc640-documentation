@@ -5,9 +5,7 @@ description: "A practical guide for future members of a software team."
 
 # Building Quality Software
 
-This report is for future team members who need to make software dependable, understandable, and practical to change. It uses course concepts and evidence from my HW3 Todo applications and HW4 Student Course Management API to explain the decisions behind software quality—not just list tools or claim that a project is “high quality.”
-
-The report is a work in progress. The HW4 repository currently provides implementation and test evidence. This site includes the available HW3 JavaScript Todo app and screenshot; public evidence for the TypeScript and React + TypeScript apps still needs to be added.
+This report is for future team members who need to make software dependable, understandable, and practical to change. It uses course concepts and evidence from my HW3 Todo app and HW4 Student Course Management API to explain the decisions behind software quality.
 
 ## Quality Attributes {#quality-attributes}
 
@@ -65,7 +63,7 @@ Automated acceptance checks reduce repetitive manual verification and make it pr
 
 The Laravel `run.sh` coordinates environment checks, Docker Compose startup, database readiness, migrations, an API health check, and the acceptance suite. This shortens repeat setup, while making Docker, valid local environment configuration, and script maintenance part of the workflow.
 
-The saved setup run reports 68 passed and 0 failed. Its timestamp is December 5, 2026 at 03:02 UTC, which is December 4 at 10:02 p.m. in the project's Eastern time zone. `setup.sh` wraps `run.sh`, captures the acceptance summary, and saves it to `tests/setup-results.md`.
+The saved setup run reports 68 passed and 0 failed. It finished on December 4, 2026 at 10:02 p.m. Eastern time (December 5 at 03:02 UTC). `setup.sh` wraps `run.sh` and saves the acceptance summary to `tests/setup-results.md` after a successful run.
 
 **Benefit:** One entry point reduces manual setup and fails early instead of continuing with a partially initialized system. Bash strict error handling, Docker health checks, database/API polling, migrations, and the named acceptance summary make repeat verification measurable.
 
@@ -84,14 +82,9 @@ The repository includes a GitHub Actions workflow to build and deploy this Hugo 
 
 ## HW4 Stage 1 vs Stage 2 comparison {#hw4-stage-1-vs-stage-2-comparison}
 
-The two implementations can be compared using the same 68 acceptance checks. The saved Stage 1 PHP run on November 30 reports **68 passed, 0 failed**. The saved Laravel setup run completed at **03:02 UTC on December 5** (**10:02 p.m. Eastern on December 4**) and also reports **68 passed, 0 failed**. The suite exercises registration, authentication, token expiry and revocation, course and assignment CRUD, validation, and ownership checks.
+The PHP baseline and Laravel rewrite each passed all 68 shared acceptance checks. Reusing the suite let the team verify that the tested API behavior carried over through the framework change. Performance, broader security, and production reliability require separate evidence.
 
-| Implementation | Recorded run | Result | What the result supports |
-|---|---|---:|---|
-| Stage 1 PHP API | November 30, 2026 | 68 passed, 0 failed | The baseline passed the documented acceptance checks. |
-| Stage 2 Laravel API | December 4, 2026 Eastern (December 5 UTC) | 68 passed, 0 failed | The Laravel implementation passed the same checks in the saved setup run. |
-
-Equal pass counts support continuity of the tested API behavior through the reimplementation. They do **not** show that Laravel is more correct, faster, more secure, or more reliable overall. The saved Stage 1 result is from an earlier date, so this is not a same-day controlled benchmark. The suite covers only its assertions; performance testing, broader security review, and production-scale testing are separate work.
+[Read the full HW4 comparison for test results, benefits, costs, and remaining manual work](https://github.com/kalkidantesfaye34-svg/csc640-project/blob/Stage2-milestone2/comparison.md).
 
 ## Evidence {#evidence}
 
@@ -103,7 +96,6 @@ HW3 compares the same Todo behavior in JavaScript, TypeScript, and React + TypeS
 - [Try the JavaScript Todo app](evidence/hw3/javascript-todo/index.html)
 - [View the JavaScript Todo screenshot](evidence/hw3/javascript-todo/screenshot.png)
 - [JavaScript app source](https://github.com/kalkidantesfaye34-svg/csc640-documentation/blob/main/report/static/evidence/hw3/javascript-todo/app.js) and [run instructions](https://github.com/kalkidantesfaye34-svg/csc640-documentation/blob/main/report/static/evidence/hw3/javascript-todo/README.md)
-- **TypeScript and React + TypeScript evidence:** links and comparative results still need to be added.
 
 ![JavaScript Todo app screenshot](evidence/hw3/javascript-todo/screenshot.png)
 
@@ -119,7 +111,7 @@ HW3 compares the same Todo behavior in JavaScript, TypeScript, and React + TypeS
 - [Setup automation](https://github.com/kalkidantesfaye34-svg/csc640-project/blob/Stage2-milestone2/setup.sh) and [Laravel run script](https://github.com/kalkidantesfaye34-svg/csc640-project/blob/Stage2-milestone2/code/laravel/run.sh)
 - [Docker Compose services](https://github.com/kalkidantesfaye34-svg/csc640-project/blob/Stage2-milestone2/code/docker-compose.yml)
 
-See the [comparison above](#hw4-stage-1-vs-stage-2-comparison) for the dated results and limits on what they demonstrate. A [Marp presentation outline](https://github.com/kalkidantesfaye34-svg/csc640-documentation/blob/main/presentation/hw5-quality-software-outline.md) is available as a starting point for the team presentation.
+The team presentation accompanies this report. [Marp source](https://github.com/kalkidantesfaye34-svg/csc640-documentation/blob/main/presentation/hw5-quality-software-outline.md) · [Presentation PDF](https://github.com/kalkidantesfaye34-svg/csc640-documentation/blob/main/presentation/hw5-quality-software.pdf)
 
 ## Tradeoffs and Limitations {#tradeoffs}
 
@@ -130,11 +122,8 @@ See the [comparison above](#hw4-stage-1-vs-stage-2-comparison) for the dated res
 | Run the API with Docker Compose and `run.sh` | The script automates service startup, readiness checks, migrations, and tests. | Teammates need Docker and must configure environment variables correctly. |
 | Use bearer-token authentication | Protected routes can verify identity before accessing student data. | Token expiry, revocation, secure storage, and ownership checks require ongoing implementation and testing. |
 
-The HW3 comparison should be completed when links and results for all three personal implementations are available. The project evidence also does not replace a broader security or performance evaluation.
-
 ## Sources and Acknowledgments {#sources}
 
 - CSC640 course examples and project materials are linked above.
 - Project implementation, plans, tutorials, and test results are linked to their repositories.
-- Add any additional sources used while completing the report.
-- AI assistance (Copilot) helped organize the evidence, draft and edit explanations, and set up this Hugo site. Verify the claims against the linked project files before final submission.
+- Copilot helped organize evidence, draft and edit explanations, and set up this Hugo site. OpenAI Codex helped revise the comparison and presentation and check the links.
