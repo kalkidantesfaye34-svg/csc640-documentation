@@ -68,6 +68,15 @@ main {
   box-shadow: 0 0.5rem 1.5rem rgb(16 42 67 / 6%);
 }
 
+.report img[src$="evidence/hw3/javascript-todo/screenshot.png"] {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(100%, 520px);
+  max-height: 450px;
+  margin-inline: auto;
+}
+
 h1,
 h2,
 h3 {
