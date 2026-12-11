@@ -7,11 +7,11 @@
 **Repository:** [CSC640 Project](https://github.com/kalkidantesfaye34-svg/csc640-project)  
 **Canvas progress page:** [Individual Project Progress Page](https://nku.instructure.com/courses/92884/pages/individual-project-progress-page-of-kalkidan-alemu-in-csc640)
 
-**Submitted version:** Completed Stage 1 of the CSC640 Student Course Management REST API project.
+**Documented version:** Stage 1 of the CSC640 Student Course Management REST API project.
 
 ## HW5 Quality Software Report
 
-The HW5 Quality Software Hugo report source is in [`report/`](report/content/_index.md). GitHub Actions builds and deploys it when report files change on `main`. To serve the Hugo site, set the repository Pages source to **GitHub Actions** in **Settings → Pages**, then run the workflow once from the Actions tab. Until that one-time setting is changed, GitHub Pages continues to publish the repository's Jekyll site.
+The [HW5 Quality Software Report](https://kalkidantesfaye34-svg.github.io/csc640-documentation/) is published on GitHub Pages. The [Hugo report source](report/content/_index.md) is in `report/`. GitHub Actions builds and deploys it when report files change on `main`.
 
 To build the static site locally, install Hugo and run:
 
@@ -78,13 +78,15 @@ The project uses MySQL with four tables:
 
 The database schema is located at:
 
-`database/schema.sql`
+`code/database/schema.sql`
 
 The database connection settings are located at:
 
-`config/database.php`
+`code/config/database.php`
 
-## Project Setup and Execution
+## Stage 1 Setup and Execution
+
+Use these instructions for the original PHP implementation and its browser-based test page. For the current Laravel API and React app, see the [project setup guide](https://github.com/kalkidantesfaye34-svg/csc640-project/blob/main/README.md#set-up-and-start).
 
 ### Requirements
 
@@ -99,7 +101,12 @@ Install the following:
 ```bash
 git clone https://github.com/kalkidantesfaye34-svg/csc640-project.git
 cd csc640-project
+git checkout 765b9c05ba88a1cc26340f93dac338b797d9b4cd
+cd code
+cp .env.example .env
 ```
+
+Set unique values for `DB_PASSWORD` and `MYSQL_ROOT_PASSWORD` in `code/.env`. Run the remaining Docker Compose commands from `code/`.
 
 ### Verify Docker
 
@@ -168,7 +175,7 @@ The project includes automated acceptance tests and a browser-based testing page
 Start the Docker containers, then run:
 
 ```bash
-docker compose exec php php tests/acceptance.php
+docker compose exec php php ../tests/acceptance.php
 ```
 
 ### Acceptance Test Results
@@ -185,19 +192,14 @@ The 35 checks cover:
 
 The 35 checks represent automated acceptance tests, not 35 separate API endpoints. The API contains 12 operations.
 
-Test results are documented in:
-
-`tests/stage1-test-results.md`
-
-Acceptance criteria are documented in:
-
-`acceptance.md`
+- [Stage 1 test results](https://github.com/kalkidantesfaye34-svg/csc640-project/blob/765b9c05ba88a1cc26340f93dac338b797d9b4cd/tests/stage1-test-results.md)
+- [Stage 1 acceptance criteria](https://github.com/kalkidantesfaye34-svg/csc640-project/blob/765b9c05ba88a1cc26340f93dac338b797d9b4cd/acceptance.md)
 
 ### Browser-Based API Testing
 
 The browser-based test page is located at:
 
-`src/test.html`
+`code/src/test.html`
 
 It provides controls for testing all 12 API operations and displays HTTP status codes and JSON responses.
 
@@ -216,24 +218,26 @@ The tutorial explains all 12 API operations, including HTTP methods, endpoint pa
 
 ```text
 csc640-project/
-├── config/
-│   └── database.php
-├── database/
-│   └── schema.sql
-├── nginx/
-│   └── default.conf
+├── code/
+│   ├── config/
+│   │   └── database.php
+│   ├── database/
+│   │   └── schema.sql
+│   ├── nginx/
+│   │   └── default.conf
+│   ├── src/
+│   │   ├── index.php
+│   │   └── test.html
+│   ├── .env.example
+│   ├── Dockerfile
+│   └── docker-compose.yml
+├── plan/
 ├── presentation/
 │   ├── stage1-api-tutorial.md
 │   └── Stage1-api-tutorial.pdf
-├── src/
-│   ├── index.php
-│   └── test.html
 ├── tests/
 │   ├── acceptance.php
 │   └── stage1-test-results.md
-├── .dockerignore
-├── Dockerfile
-├── docker-compose.yml
 ├── README.md
 └── acceptance.md
 ```
@@ -248,7 +252,7 @@ The automated acceptance test suite reports 35 passed checks and 0 failed checks
 
 The project includes Docker-based setup instructions, a MySQL database schema, a browser-based API testing page, automated acceptance tests, and a Marp tutorial in Markdown and PDF formats.
 
-Stage 2 has not yet been completed.
+The Stage 2 Laravel implementation and automation milestones are complete. See the [Stage 2 evaluation](evaluation/stage2_evaluation.md) for the submission evidence.
 
 ## Conclusion
 
